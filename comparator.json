@@ -1,0 +1,6 @@
+{
+  "challenge_module": "RigidityReview.Challenge",
+  "solution_module": "RigidityReview.Solution",
+  "theorem_names": ["MillsCertificate.analytic_product"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

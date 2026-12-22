@@ -1,0 +1,12 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)
+Build completed successfully (4478 jobs).
+Build completed successfully (4477 jobs).
+Verified theorem types and axiom lists.
+Running Lean default kernel on solution
+Lean default kernel accepts the solution
+Your solution is okay!
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 68746 declarations (--verified)
+36a95e418293edd817d5ab4c68b228b5ddc912a0e51c5d2bbcc26fa016b73a0b  Challenge.ndjson
+b4cb237dcdd6f8b1c3a3f99fc55c9fbe864a4cdab50268f44d56e4fc61d8e55e  Solution.ndjson

@@ -1,0 +1,87 @@
+MillsRigidity.classification {c d : ℝ} {f : ℝ → ℝ} (hc : 1 < c) (hd : 1 < d) (T : PrimeTree c)
+  (hf : AnalyticOnNhd ℝ f (Set.Ioi 1)) :
+  Set.MapsTo f (W c) (W d) ↔
+    (∃ a ∈ W d, ∀ (x : ℝ), 1 < x → f x = a) ∨
+      ∃ (s : ℤ) (k : ℤ), 1 ≤ s ∧ 1 ≤ s + k ∧ d = c ^ s ∧ ∀ (x : ℝ), 1 < x → f x = x ^ c ^ k
+MillsRigidity.productClassification.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ℝ} {d : ℝ} {F : (ι → ℝ) → ℝ}
+  (hc : ∀ (i : ι), 1 < c i) (hd : 1 < d) (T : (i : ι) → PrimeTree (c i)) (hF : AnalyticOnNhd ℝ F (Box 1)) :
+  Set.MapsTo F (Grid fun (i : ι) => W (c i)) (W d) ↔
+    (∃ b ∈ W d, ∀ x ∈ Box 1, F x = b) ∨
+      ∃ (i : ι) (s : ℤ) (k : ℤ), 1 ≤ s ∧ 1 ≤ s + k ∧ d = c i ^ s ∧ ∀ x ∈ Box 1, F x = x i ^ c i ^ k
+'MillsRigidity.integerSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.PrimeTree.branches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.primeDiameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.onTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.firstLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+MillsRigidity.Branches.backward_example {c : ℝ} {E : Set ℝ} (h : Branches c E) (hc : 1 < c) (a : ℕ) :
+  have k := -(↑a + 1);
+  have f := fun (u : ℝ) => Real.exp (c ^ k * u);
+  (∃ (E' : Set ℝ), Branches c E' ∧ Set.MapsTo f E' (W c)) ∧ ¬Set.MapsTo f (L c) (W c)
+'MillsRigidity.Branches.dilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.Branches.backward_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+MillsRigidity.root_mem_iff {c x : ℝ} (hc : 1 < c) (hx : x ∈ W c) : x ^ (1 / c) ∈ W c ↔ Nat.Prime ⌊x⌋₊
+MillsRigidity.cubeRoot_local :
+  ∀ᶠ (p : ℕ) in Filter.atTop,
+    Nat.Prime p →
+      have E := W 3 ∩ Set.Ioo (↑p) (↑p + 1);
+      E.Nonempty ∧ Set.MapsTo (fun (x : ℝ) => x ^ (1 / 3)) E (W 3)
+'MillsRigidity.root_mem_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.cubeRoot_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.productClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.selfMaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.cubeRoot_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.cubeRoot_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.three_to_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.two_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.cubeTreeOfCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+MillsRigidity.millsMaps {f : ℝ → ℝ} (hf : AnalyticOnNhd ℝ f (Set.Ioi 1)) :
+  Set.MapsTo f (W 3) (W 3) ↔ (∃ a ∈ W 3, ∀ (x : ℝ), 1 < x → f x = a) ∨ ∃ (k : ℕ), ∀ (x : ℝ), 1 < x → f x = x ^ 3 ^ k
+MillsRigidity.product_ge_three.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ℝ} {d : ℝ} {F : (ι → ℝ) → ℝ}
+  (hc : ∀ (i : ι), 3 ≤ c i) (hd : 1 < d) (hF : AnalyticOnNhd ℝ F (Box 1)) :
+  Set.MapsTo F (Grid fun (i : ι) => W (c i)) (W d) ↔
+    (∃ b ∈ W d, ∀ x ∈ Box 1, F x = b) ∨
+      ∃ (i : ι) (s : ℤ) (k : ℤ), 1 ≤ s ∧ 1 ≤ s + k ∧ d = c i ^ s ∧ ∀ x ∈ Box 1, F x = x i ^ c i ^ k
+MillsCertificate.analytic_product {ι : Type} [Fintype ι] [Nonempty ι] (c : ι → ℝ) (hc : ∀ (i : ι), 3 ≤ c i) (d : ℝ)
+  (hd : 1 < d) (F : (ι → ℝ) → ℝ) (hf : AnalyticOnNhd ℝ F {x : ι → ℝ | ∀ (i : ι), 1 < x i}) :
+  have W := fun (b : ℝ) => {x : ℝ | 1 < x ∧ ∀ (n : ℕ), 1 ≤ n → Nat.Prime ⌊x ^ b ^ n⌋₊};
+  Set.MapsTo F {x : ι → ℝ | ∀ (i : ι), x i ∈ W (c i)} (W d) ↔
+    (∃ a ∈ W d, ∀ (x : ι → ℝ), (∀ (i : ι), 1 < x i) → F x = a) ∨
+      ∃ (i : ι) (s : ℤ) (k : ℤ),
+        1 ≤ s ∧ 1 ≤ s + k ∧ d = c i ^ s ∧ ∀ (x : ι → ℝ), (∀ (j : ι), 1 < x j) → F x = x i ^ c i ^ k
+'MillsRigidity.shortCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.cubeTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.millsMaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.product_ge_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsCertificate.analytic_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+MillsRigidity.no_cubeRoot_self : ¬Set.MapsTo (fun (x : ℝ) => x ^ (1 / 3)) (W 3) (W 3)
+MillsRigidity.cubeRoot_nine : Set.MapsTo (fun (x : ℝ) => x ^ (1 / 3)) (W 3) (W 9)
+MillsRigidity.from_three_to_two {f : ℝ → ℝ} (hf : AnalyticOnNhd ℝ f (Set.Ioi 1)) (hm : Set.MapsTo f (W 3) (W 2)) :
+  ∃ a ∈ W 2, ∀ (x : ℝ), 1 < x → f x = a
+MillsRigidity.from_two_to_three (h : ExceptionalIntervals) {f : ℝ → ℝ} (hf : AnalyticOnNhd ℝ f (Set.Ioi 1))
+  (hm : Set.MapsTo f (W 2) (W 3)) : ∃ a ∈ W 3, ∀ (x : ℝ), 1 < x → f x = a
+def MillsRigidity.ExceptionalIntervals : Prop :=
+∃ (B : ℝ) (D : ℝ),
+  0 < B ∧
+    0 < D ∧
+      ∀ᶠ (X : ℝ) in Filter.atTop,
+        ∀ (S : Finset ℕ) (n : ℕ → ℕ),
+          (∀ p ∈ S, X ≤ ↑(n p) ∧ ↑(n p) ≤ 2 * X ∧ ¬Rich B (n p)) →
+            (∀ p ∈ S, ∀ q ∈ S, p < q → ↑(n p) + ↑(n p) ^ 0.45 < ↑(n q)) → ↑S.card ≤ D * X ^ 0.19
+def MillsRigidity.Rich : ℝ → ℕ → Prop :=
+fun (B : ℝ) (n : ℕ) =>
+  ∃ (S : Finset ℕ), ↑n ^ 0.45 ≤ B * Real.log ↑n * ↑S.card ∧ ∀ q ∈ S, Nat.Prime q ∧ n < q ∧ ↑q ≤ ↑n + ↑n ^ 0.45
+MillsRigidity.product_ge_twenty_elevenths.{u_1} {ι : Type u_1} [Fintype ι] {c : ι → ℝ} {d : ℝ} {F : (ι → ℝ) → ℝ}
+  (h : ExceptionalIntervals) (hc : ∀ (i : ι), 20 / 11 ≤ c i) (hd : 1 < d) (hF : AnalyticOnNhd ℝ F (Box 1)) :
+  Set.MapsTo F (Grid fun (i : ι) => W (c i)) (W d) ↔
+    (∃ b ∈ W d, ∀ x ∈ Box 1, F x = b) ∨
+      ∃ (i : ι) (s : ℤ) (k : ℤ), 1 ≤ s ∧ 1 ≤ s + k ∧ d = c i ^ s ∧ ∀ x ∈ Box 1, F x = x i ^ c i ^ k
+'MillsRigidity.badWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.badParents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.treeFromBad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.extendedTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.product_ge_twenty_elevenths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.no_cubeRoot_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.from_three_to_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MillsRigidity.from_two_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]

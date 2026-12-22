@@ -1,0 +1,23 @@
+name = "mills-analytic-rigidity"
+version = "0.1.0"
+defaultTargets = ["MillsRigidity"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
+
+[[require]]
+name = "mills_uncond"
+git = "https://github.com/ChironTheCentaur/rh-lab-mills"
+rev = "36de9012904ae207add5febbd9c120a1a64f20f5"
+
+[[lean_lib]]
+name = "MillsRigidity"
+
+[[lean_lib]]
+name = "RigidityReview"
+roots = ["RigidityReview.Challenge", "RigidityReview.Solution"]

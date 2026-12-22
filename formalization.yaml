@@ -1,0 +1,109 @@
+version: v0.4
+project:
+  name: Analytic rigidity of sets of prime-representing constants
+  description: >-
+    For real b > 1 let W_b be the set of x > 1 for which the floor of x^(b^n)
+    is prime for every positive integer n. For a finite nonempty input family
+    with real bases c_i >= 3 and any real d > 1, a real-analytic function on
+    the open orthant x_i > 1 maps the product of W_{c_i} into W_d if and only
+    if it is constant there with value in W_d, or equals x_i^(c_i^k) there
+    for one coordinate i and integers s,k with d = c_i^s, s >= 1 and s+k >= 1.
+    The formal proof uses a quantified lower bound for primes in short intervals
+    and two applications of a Selberg sieve upper bound. No additional
+    number-theoretic hypothesis is needed for the compared theorem.
+    The wider input range in the manuscript is only conditionally formalized.
+  authors: [Yuri Odagiri]
+  responsible_maintainers: [Yuri Odagiri]
+  license: Apache-2.0
+classification:
+  arxiv: [math.NT, math.CA]
+  msc2020: [11A41, 11N05, 26E05]
+sources:
+  - title: Analytic rigidity of sets of prime-representing constants
+    authors: [YURI ODAGIRI]
+    type: paper
+    id: https://doi.org/10.5281/zenodo.25547180
+    relationship: formalizes
+    location: Theorem 1.1 restricted to input bases at least 3 and Corollary 1.2
+    note: Preprint developed alongside this formalization. See the README for a description of the production process.
+  - title: Prime-representing functions and Hausdorff dimension
+    authors: [Kota Saito]
+    type: paper
+    id: arXiv:2102.04038v1
+    relationship: background
+    location: Lemma 4.1
+    note: The formal proof for input bases at least three constructs a tree directly.
+  - title: On large differences between consecutive primes
+    authors: [Olli Järviniemi]
+    type: paper
+    id: arXiv:2212.10965v2
+    relationship: background
+    location: Theorem 3.2, equation (3.6)
+    note: The wider theorem takes a consequence as an argument. The compared theorem is independent of this input.
+related_formalizations:
+  - id: https://github.com/ChironTheCentaur/rh-lab-mills/tree/36de9012904ae207add5febbd9c120a1a64f20f5
+    relationship: adapts
+    note: Retain detector mass in PrimeIntervalScaled for a cardinality bound.
+  - id: https://github.com/TomasOrtega/Sidon/tree/735de6d7c67b81a28b1e07e3f2661dbc17bb89d6
+    relationship: builds-on
+    note: Smoothed explicit formula, zero density, zero-free region and prime power estimates.
+  - id: https://github.com/cslib-community/cslib-frontier/tree/3d94854f2eb15385c6d24ca9e00f36be3abea1c5
+    relationship: adapts
+    note: Port of the Selberg sieve bound to Lean 4.35.0.
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean 4.35.0, mathlib, Lake, local command line and literature searches.
+      prompting_notes: >-
+        The user supplied a Japanese research proposal and requested an independent
+        proof audit, literature review, formalization and English manuscript.
+  notes: >-
+    The project grew out of an AI-assisted attempt to prove the irrationality
+    of every Mills number. The author directed the investigation. Codex
+    developed the Lean formalization, ported existing proofs, ran the checks,
+    and prepared the English manuscript from a supplied research proposal.
+    The author reports having checked and understood part of the work.
+status:
+  scope: >-
+    Complete for the compared statement with all input bases at least three.
+    The extension to 20/11 assumes the explicit ExceptionalIntervals proposition.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: MillsCertificate.analytic_product
+      file: RigidityReview/Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+fidelity:
+  divergences: >-
+    The compared theorem uses c_i >= 3. Theorem 1.1 allows c_i >= 2 and
+    Corollary 5.1 allows c_i >= 20/11. The wider Lean theorem has an explicit
+    assumption implied by Theorem 3.2 of arXiv:2212.10965v2.
+review:
+  status: self-assessed
+  notes: >-
+    Local Lean kernel and con-ron replay, theorem type comparison and axiom audit.
+    The manuscript received feedback from an AI reviewer via Claude Code
+    (Opus 5.5). The user also supplied comments attributed to Gemini. Neither
+    report is a review of the formal proof. No independent human review is
+    recorded. The isolated Challenge statement uses
+    a deliberate placeholder excluded from the proof development.
+alignment:
+  statements:
+    - source: Theorem 1.1 for c_i >= 3
+      lean: MillsCertificate.analytic_product
+      module: RigidityReview.Solution
+      status: proved
+    - source: Corollary 1.2
+      lean: MillsRigidity.millsMaps
+      module: MillsRigidity.Detector
+      status: proved
+    - source: Corollary 5.1
+      lean: MillsRigidity.product_ge_twenty_elevenths
+      module: MillsRigidity.Extension
+      status: conditional on MillsRigidity.ExceptionalIntervals
